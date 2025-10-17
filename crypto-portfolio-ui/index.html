@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Crypto Portfolio UI</title>
+  <meta name="description" content="A lightweight, responsive crypto portfolio dashboard using vanilla JS and Chart.js (CDN).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <div class="logo">⬢</div>
+      <h1>Crypto Portfolio</h1>
+    </div>
+    <div class="actions">
+      <input id="search" type="search" placeholder="Filter by symbol or name…" aria-label="Filter tokens" />
+      <button id="refresh" class="btn">Refresh</button>
+      <a class="btn outline" href="https://github.com/" target="_blank" rel="noreferrer">GitHub</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="stats-grid">
+      <article class="card">
+        <h2>Total Balance</h2>
+        <p id="totalBalance" class="stat">$0</p>
+        <small class="muted" id="totalChange">—</small>
+      </article>
+      <article class="card">
+        <h2>Top Position</h2>
+        <p id="topPosition" class="stat">—</p>
+        <small class="muted" id="topAllocation">—</small>
+      </article>
+      <article class="card">
+        <h2>Holdings</h2>
+        <p id="holdingCount" class="stat">0</p>
+        <small class="muted">unique tokens</small>
+      </article>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>Allocation</h2>
+      </div>
+      <canvas id="allocChart" height="120"></canvas>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>Positions</h2>
+        <div class="toolbar">
+          <label class="switch">
+            <input type="checkbox" id="toggleFiat" />
+            <span>Show fiat values</span>
+          </label>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Token</th>
+              <th>Symbol</th>
+              <th>Amount</th>
+              <th>Price</th>
+              <th>Value</th>
+              <th>24h</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <!-- rows injected by JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small>Demo data only. Frontend demo • <a href="./README.md">README</a></small>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" integrity="sha384-LEQ1vQf0Zt7c8iV3O7g8uJUq/9Jkqjv7b0wQm2Zrj0s7L8v8lFJdM3m3o4zD8H8G" crossorigin="anonymous"></script>
+  <script src="./script.js"></script>
+</body>
+</html>
